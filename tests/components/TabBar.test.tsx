@@ -69,6 +69,14 @@ describe('TabBar', () => {
     expect(onClose).toHaveBeenCalledWith('tab-1')
   })
 
+  it('keeps the close button out of the draggable drag region', () => {
+    // A draggable ancestor turns a click with slight trackpad drift into a
+    // native drag, which swallows the click and makes × need several tries.
+    render(<TabBar {...makeProps()} />)
+    const closeBtn = screen.getByText('×')
+    expect(closeBtn.closest('[draggable="true"]')).toBeNull()
+  })
+
   it('renders multiple tabs', () => {
     const props = makeProps({
       tabs: [

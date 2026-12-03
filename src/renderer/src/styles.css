@@ -476,6 +476,14 @@ body {
   transition: background 0.1s;
 }
 
+.tab-drag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: stretch;
+  min-width: 0;
+}
+
 .tab:hover {
   background: var(--bg-hover);
 }
@@ -514,8 +522,14 @@ body {
   cursor: pointer;
   font-size: 14px;
   line-height: 1;
-  padding: 0 2px;
-  border-radius: 2px;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 3px;
 }
 
 .tab-close:hover {
