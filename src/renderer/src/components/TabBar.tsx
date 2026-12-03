@@ -92,15 +92,22 @@ export default function TabBar({
             e.preventDefault()
             setCtxMenu({ x: e.clientX, y: e.clientY, tab })
           }}
-          draggable
-          onDragStart={(e) => handleDragStart(e, index)}
           onDragOver={(e) => handleDragOver(e, index)}
           onDrop={(e) => handleDrop(e, index)}
-          onDragEnd={handleDragEnd}
           title="拖动标签到终端区域可实现左右/上下分屏"
         >
-          <span className="tab-status-dot" />
-          <span className="tab-title">{tab.title}</span>
+          {/* Only the title area is a drag source. Keeping the close button
+              outside it means a click with a little trackpad drift is not
+              swallowed by a native tab drag. */}
+          <div
+            className="tab-drag"
+            draggable
+            onDragStart={(e) => handleDragStart(e, index)}
+            onDragEnd={handleDragEnd}
+          >
+            <span className="tab-status-dot" />
+            <span className="tab-title">{tab.title}</span>
+          </div>
           <button
             className="tab-close"
             onMouseDown={(e) => e.stopPropagation()}
